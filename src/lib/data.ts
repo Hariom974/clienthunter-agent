@@ -1,15 +1,11 @@
 import type { Business } from './types';
 
 /**
- * Seeded DEMO dataset.
- *
- * These 24 businesses are realistic but fictional sample data so the agent
- * can be evaluated fully offline with no API keys. ClientHunter Agent does
- * NOT scrape Google Maps or any live source in this build — the UI and
- * README label this data as demo data everywhere it appears. A production
- * version would swap this module for a Places/Maps API connector.
+ * Offline SAMPLE dataset (labelled in-product, never the default).
+ * 24 fictional businesses so the pipeline can be evaluated with no
+ * network. Real discovery lives in osm.ts (OpenStreetMap).
  */
-export const DEMO_BUSINESSES: Business[] = [
+const SAMPLE_RAW: Business[] = [
   // ---- Pune ----
   { id: 'pune-cafe-1', name: 'Brew & Bean Corner', city: 'Pune', area: 'Koregaon Park', category: 'Cafe', rating: 4.6, reviews: 842, websiteStatus: 'instagram-only', instagramFollowers: 5200, yearsOpen: 4, tagline: 'Slow coffee, fast Wi-Fi, homemade bakes', services: ['Specialty Coffee', 'All-day Breakfast', 'Fresh Bakes', 'Work-friendly Seating'], highlights: ['Single-origin beans', 'Pet friendly', 'Free Wi-Fi'], hours: '8 AM – 10 PM', hue: 28, ownerFirstName: 'Priya' },
   { id: 'pune-cafe-2', name: 'Monsoon Chai House', city: 'Pune', area: 'FC Road', category: 'Cafe', rating: 4.4, reviews: 1210, websiteStatus: 'none', instagramFollowers: null, yearsOpen: 7, tagline: 'Kulhad chai and bun maska, the old-school way', services: ['Masala Chai', 'Bun Maska', 'Maggi & Snacks', 'Evening Adda'], highlights: ['Since 2019', 'Student favourite', 'Pocket friendly'], hours: '7 AM – 11 PM', hue: 36, ownerFirstName: 'Ramesh' },
@@ -40,6 +36,8 @@ export const DEMO_BUSINESSES: Business[] = [
   { id: 'blr-boutique-1', name: 'Suta-inspired Threads', city: 'Bengaluru', area: 'Jayanagar', category: 'Boutique', rating: 4.5, reviews: 354, websiteStatus: 'instagram-only', instagramFollowers: 20100, yearsOpen: 3, tagline: 'Handloom sarees and slow fashion', services: ['Handloom Sarees', 'Blouses', 'Natural Dyes', 'Custom Orders'], highlights: ['Weaver direct', 'Slow fashion', 'Ships worldwide'], hours: '10 AM – 8 PM', hue: 355, ownerFirstName: 'Lakshmi' },
   { id: 'blr-boutique-2', name: 'StreetKart Fashion', city: 'Bengaluru', area: 'Commercial Street', category: 'Boutique', rating: 4.0, reviews: 512, websiteStatus: 'outdated', instagramFollowers: 2800, yearsOpen: 10, tagline: 'Trendy streetwear without the markup', services: ['Streetwear', 'Denims', 'Sneakers Corner', 'Festive Sale'], highlights: ['High footfall area', 'Student discounts', 'Since 2016'], hours: '10 AM – 10 PM', hue: 255, ownerFirstName: 'Imran' },
 ];
+
+export const DEMO_BUSINESSES: Business[] = SAMPLE_RAW.map((b) => ({ ...b, source: 'sample' as const }));
 
 export const CITIES = ['All cities', ...Array.from(new Set(DEMO_BUSINESSES.map((b) => b.city)))];
 export const CATEGORIES = ['All categories', 'Cafe', 'Salon', 'Gym', 'Boutique'];

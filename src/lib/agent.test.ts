@@ -8,6 +8,7 @@ import type { Business, Campaign } from './types';
 const campaign: Campaign = {
   city: 'All cities',
   category: 'All categories',
+  radiusKm: 5,
   service: 'website',
   priceInr: 3999,
   senderName: 'Hariom',

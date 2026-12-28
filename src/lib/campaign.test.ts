@@ -3,9 +3,10 @@ import { DEMO_BUSINESSES } from './data';
 import { runDiscovery } from './scoring';
 import { estimateRoi, generateFollowUps, territoryRanking } from './campaign';
 import type { Campaign } from './types';
+import { HOT_THRESHOLD } from './types';
 
 const campaign: Campaign = {
-  city: 'All cities', category: 'All categories', service: 'website', priceInr: 3999, senderName: 'Hariom',
+  city: 'All cities', category: 'All categories', radiusKm: 5, service: 'website', priceInr: 3999, senderName: 'Hariom',
 };
 
 describe('campaign pack', () => {
@@ -20,9 +21,9 @@ describe('campaign pack', () => {
   it('estimates ROI from hot leads and close rate', () => {
     const leads = runDiscovery(campaign, DEMO_BUSINESSES);
     const roi = estimateRoi(leads, {}, 3999, 20);
-    expect(roi.hotLeads).toBe(leads.filter((l) => l.score >= 80).length);
-    expect(roi.expectedClients).toBe(Math.round((roi.hotLeads * 20) / 100));
-    expect(roi.projectedRevenue).toBe(roi.expectedClients * 3999);
+    expect(roi.hotLeads).toBe(leads.filter((l) => l.score >= HOT_THRESHOLD).length);
+    expect(roi.expectedClients).toBe(Math.round(((roi.hotLeads * 20) / 100) * 10) / 10);
+    expect(roi.projectedRevenue).toBe(Math.round(roi.expectedClients * 3999));
     expect(roi.pipelineValue).toBe(0);
   });
 

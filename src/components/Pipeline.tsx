@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import type { ScoredBusiness, Stage } from '../lib/types';
-import { STAGES } from '../lib/types';
+import { HOT_THRESHOLD, STAGES, WARM_THRESHOLD, WEBSITE_LABEL } from '../lib/types';
 import { formatInr } from '../lib/pitch';
-import { StarIcon } from './icons';
 
 interface Props {
   leads: ScoredBusiness[];
@@ -56,13 +55,13 @@ export default function Pipeline({ leads, stages, priceInr, selectedId, onMove, 
                 >
                   <div className="pipeline-card-top">
                     <strong>{b.name}</strong>
-                    <span className={`score-pill ${b.score >= 80 ? 'hot' : b.score >= 60 ? 'warm' : 'low'}`}>{b.score}</span>
+                    <span className={`score-pill ${b.score >= HOT_THRESHOLD ? 'hot' : b.score >= WARM_THRESHOLD ? 'warm' : 'low'}`}>{b.score}</span>
                   </div>
                   <span className="pipeline-meta">
-                    {b.category} · {b.area}, {b.city}
+                    {b.category} · {b.area === b.city ? b.city : `${b.area}, ${b.city}`}
                   </span>
-                  <span className="pipeline-meta rating">
-                    <StarIcon size={11} /> {b.rating} · {b.reviews.toLocaleString('en-IN')} reviews
+                  <span className="pipeline-meta">
+                    {WEBSITE_LABEL[b.websiteStatus]}{b.phone ? ` · ${b.phone}` : b.email ? ` · ${b.email}` : ''}
                   </span>
                   <label className="pipeline-move" onClick={(e) => e.stopPropagation()}>
                     <span className="sr-only">Move {b.name} to stage</span>

@@ -1,117 +1,75 @@
-# ClientHunter Agent
+# ClientHunter — Real local leads, no paid APIs
 
-**An autonomous client-hunting agent for freelancers and small agencies.**
+**Find real local businesses that need a website, rank them by opportunity, and pitch with a demo — before talking money.**
 
-Your next client is a local business with great reviews and no website. ClientHunter Agent finds them, audits their web presence, generates a demo homepage from their own data, writes a personalised pitch, and runs your sales pipeline — so you pitch with proof, not promises.
+ClientHunter discovers real businesses live from **OpenStreetMap** (Nominatim geocoding + Overpass API — free, no API key), scores each lead on transparent real signals, generates a demo homepage from the business's own data, writes a demo-first pitch and campaign pack, and runs your sales pipeline. Built solo by Hariom Kushwaha, a frontend developer hunting his own first clients — this is the tool he wanted to exist.
 
-Built solo for the **Zyrelyx Global AI Hackathon** (AI agents / autonomous SaaS) by Hariom Kushwaha, a frontend developer who is hunting his own first clients. This tool solves the builder's real problem.
+![ClientHunter workspace with real Patna cafe leads](submission/screenshots/01-home.png)
 
-![ClientHunter Agent dashboard](submission/screenshots/01-home.png)
+- **Live demo:** https://clienthunter-agent.vercel.app *(v1; the v2 real-search build is in this repo, redeploy pending)*
+- **Repo:** https://github.com/Hariom974/clienthunter-agent
 
-**Live demo:** https://clienthunter-agent.vercel.app
+## Real search (default)
 
-## The problem
+Type any city, pick a business type (Cafe / Restaurant / Hotel / Store / Salon / Gym) and a radius (1–15 km). ClientHunter:
 
-Freelancers lose weeks to manual prospecting: scrolling Google Maps, guessing who needs a website, writing cold pitches that get ignored. Meanwhile thousands of cafes, salons, gyms and boutiques have 4.5★ ratings and hundreds of reviews — but no website, or only an Instagram page. Customers searching on Google can't find their services, prices or timings, so they choose a competitor who is easier to find.
+1. **Locates** the city with Nominatim.
+2. **Discovers** named businesses with Overpass (correct OSM tags per category, node + way, max 60), with automatic fallback to a backup Overpass mirror on rate-limit/busy errors.
+3. **Parses** name, address (`addr:*`), phone, email, website, opening hours, cuisine, brand and coordinates.
+4. **Caches** results 24 hours in localStorage — one search is at most two requests, polite to the free public endpoints. A refresh button skips the cache.
+5. **Shows progress** step by step, with skeleton loading and a retryable error state.
 
-The businesses are ready to buy. Freelancers just can't find and pitch them fast enough.
+Verified live (28 Dec 2026): searching cafes within 5 km of Patna returned **22 real businesses** — Pappu Chaiwala (with a listed email, top-scored hot lead at 71), Cafe Hideout, Tan Coffee Cafe, Sardar-Ji-Bakhsh Coffee (website + phone listed), Kokomojo, Anti Social Cafe and more. **21 of 22 list no website.** That gap is the product.
 
-## The solution — an agent, not a spreadsheet
+## Transparent scoring — real signals only
 
-Give the agent a city, a business type, the service you sell and your price. It then works autonomously, showing its reasoning step by step:
+No invented ratings: OpenStreetMap has none, so real leads are scored only on what is true:
 
-1. **Plans the hunt** — target, offer and demo-first strategy.
-2. **Discovers businesses** matching the target.
-3. **Audits web presence** — no website / Instagram-only / outdated / good.
-4. **Scores opportunity 0–100** with transparent, per-point reasons (web gap, rating, review volume, Instagram audience, years in business). No black box.
-5. **Generates a demo homepage** for any lead, rendered live from that business's own name, rating, services, highlights and hours — the "wow" artefact you send before asking for money.
-6. **Writes the pitch** — personalised email + WhatsApp versions in three tones. Strategy baked in: compliment with real numbers → name the specific gap → free demo first → price only at the end.
-7. **Runs the pipeline** — drag-and-drop board (New → Pitched → Replied → Demo Sent → Won), pipeline value tracking, CSV export, everything persisted in localStorage.
+- **No website listed** — the biggest gap (+38)
+- **Contactability** — phone listed (+16), email listed (+16, labelled verified source)
+- **Completeness** — address, hours, cuisine, richer listing = established owner
+- **Distance** from the search centre
+- **Franchise penalty** (−20) — chains decide at HQ, not with freelancers
 
-![Ranked leads with transparent scoring](submission/screenshots/03-leads-and-demo.png)
+Every point is explained in the lead detail. Hot ≥ 70, Warm ≥ 52.
 
-## Why demo-first wins clients
+## Contact verification, honestly labelled
 
-Cold pitches ask a busy owner to imagine value. ClientHunter flips it: the owner sees *their own business* as a polished website before any price is mentioned. The pitch writes itself around that artefact.
+- Email/phone from OpenStreetMap tags are labelled **verified source**, with a link to the source record.
+- No email listed? Pattern guesses (`info@…`, `hello@…`) are shown dashed and labelled **unverified — check before sending**.
+- **Check website** button: browser reachability test (no-cors timing + favicon) reporting *verified reachable* vs *status unknown* (CORS can hide a live site, so it never claims "dead"), plus best-effort contact-email extraction where the site allows CORS.
 
-## Features
+## Map, demo, pitch, pipeline
 
-- Autonomous agent run with a live reasoning timeline and progress
-- Transparent opportunity scoring with full point-by-point explanations
-- Live demo-homepage generator (per-business branding, services, reviews, CTAs)
-- Personalised email + WhatsApp pitch generator (friendly / professional / short)
-- Optional AI pitch polishing via any OpenAI-compatible endpoint (bring your own key; stored only in your browser; graceful fallback to the built-in writer)
-- Drag-and-drop client pipeline with per-stage potential value
-- Dashboard stats: scanned, hot leads, demos generated, pipeline value, clients won
-- CSV lead export
-- Fully offline-capable: no API keys, no backend, no paid services
-- Interactive 3D territory globe (pure canvas, drag to rotate) with ranked city markets
-- KPI analytics band with opportunity-distribution chart and ROI projector (close-rate slider)
-- One-click campaign pack per lead: demo homepage + email + WhatsApp + day 0/3/7 follow-up sequence
-- Approval mode: the agent prepares, a human approves every send (responsible autonomy)
-- Responsive, accessible SaaS workspace (keyboard-navigable leads, focus states, reduced-motion support)
+- **Leaflet + OpenStreetMap map** (code-split, lazy-loaded), pins coloured by score, click a pin to open the lead. Full OSM attribution.
+- **Generated demo homepage** per lead from its real name, category, address, phone and hours — the artefact you send before price.
+- **Campaign pack**: email + WhatsApp pitch in three tones, day 0/3/7 follow-ups, copy buttons everywhere. Strategy: real-fact compliment → specific gap → free demo first → price last.
+- **Pipeline CRM**: drag-and-drop New → Pitched → Replied → Demo Sent → Won, stage values, ROI estimator, CSV export with real contact fields — persisted in localStorage.
+- **Offline sample toggle**: 24 fictional businesses, clearly labelled, for evaluating without network. Sample ratings exist only there.
 
-## Honest demo-data note
+## Bring-your-own-key AI polish (optional)
 
-This build runs on a **seeded dataset of 24 fictional-but-realistic businesses** (3 cities × 4 categories) so judges can evaluate the complete agent flow offline with zero API keys. The UI labels this "DEMO DATA" at all times — **no live scraping is claimed or performed**. The discovery layer (`src/lib/data.ts`) is deliberately isolated so a production build can swap in a Google Places / Maps API connector without touching scoring, demo generation, pitching or the pipeline.
+Everything works with no key. To AI-polish a pitch, open Settings and add your own key for **Groq, OpenRouter, Google Gemini, or any OpenAI-compatible endpoint**. The key is stored only in your browser's localStorage, sent only to your chosen provider, can be cleared in one click, and **no key exists anywhere in this codebase**.
 
-## Tech stack
+## Tech
 
-- React 19 + TypeScript + Vite
-- Hand-written CSS design system (no UI framework)
-- Vitest unit tests for scoring, discovery, pitch generation and CSV export
-- localStorage persistence (pipeline, campaign, settings)
-- Optional OpenAI-compatible API for pitch polishing
-
-## Run it
+React 19 + TypeScript + Vite. Leaflet for the map (lazy chunk). Vitest unit tests (30) covering OSM parsing, Overpass query building, real-signal scoring, email patterns/extraction and pitch honesty. No backend, no paid APIs, no tracking.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm test         # unit tests
-npm run build    # production build -> dist/
-npm run preview  # preview the production build
+npm run dev     # local dev
+npm test        # 30 unit tests
+npm run build   # production build (map code-split)
 ```
 
-## Project structure
+## Limitations (honest)
 
-```
-src/
-  App.tsx                 # agent orchestration + UI
-  components/
-    DemoPreview.tsx       # generated demo homepage
-    Pipeline.tsx          # drag-and-drop CRM board
-    Globe.tsx             # interactive 3D territory globe (canvas)
-    icons.tsx             # inline SVG icon set
-  lib/
-    types.ts              # domain types, services, stages
-    data.ts               # seeded demo dataset (swap for Places API)
-    scoring.ts            # transparent opportunity scoring
-    pitch.ts              # pitch generator + optional AI enhancement
-    campaign.ts           # campaign pack, ROI estimator, territory ranking
-    csv.ts                # lead export
-    agent.test.ts         # unit tests (17 total with campaign.test.ts)
-submission/               # Devpost text, screenshots, thumbnail, pitch deck, video script
-```
+- OpenStreetMap coverage varies by city; contact fields are often sparse (in the Patna cafe search only 2 of 22 listed a phone or email). The score reflects that instead of hiding it.
+- "No website listed" means none is listed on OpenStreetMap — a business may have one that isn't recorded. Verify before pitching; the pitch wording ("I couldn't find a website for you") reflects this.
+- Public Nominatim/Overpass endpoints are rate-limited; the 24-hour cache and mirror fallback keep usage polite, but heavy use should self-host or use a commercial provider.
+- Website reachability from the browser is CORS-limited: reachable can be verified, "down" cannot.
+- Nothing sends automatically: the agent prepares, the human approves every send.
 
-## Roadmap
+## Data attribution
 
-- Google Places API connector for live discovery (with rate-limit-safe pacing)
-- One-click demo deployment per lead (unique shareable URL)
-- Reply detection that moves pipeline stages automatically
-- Multi-service campaigns and team pipelines
-- WhatsApp Business API sending (opt-in, template-approved)
-
-## Credits
-
-- Interactive 3D globe adapted from the "Interactive Globe" component by
-  [dev.yadhakim on 21st.dev](https://21st.dev/@dev.yadhakim/components/interactive-globe),
-  re-coloured to this design system with market markers for the scanned cities.
-- KPI/analytics band adapts the "Advanced Stats" pattern by
-  [uilayout.contact on 21st.dev](https://21st.dev/@uilayout.contact/components/advanced-stats),
-  rebuilt dependency-free with SVG.
-- Core code built solo on 28 December 2026, inside the Zyrelyx hackathon window (1–31 December).
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Real business data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL), via Nominatim and Overpass.

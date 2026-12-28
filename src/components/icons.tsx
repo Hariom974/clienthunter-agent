@@ -85,3 +85,18 @@ export const DumbbellIcon = ({ size, className }: P) => (
 export const ShirtIcon = ({ size, className }: P) => (
   <svg {...base(size)} className={className}><path d="M9 4 4 7l2 3 2-1v11h8V9l2 1 2-3-5-3a3 3 0 0 1-6 0Z" /></svg>
 );
+export const UtensilsIcon = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v4M11 3v4a2 2 0 0 1-2 2M17 3c-1.5 1.5-2 4-2 6 0 2 1 3 2 3v9" /></svg>
+);
+export const BedIcon = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M3 18v-8M3 14h18v4M3 14a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3M6 11V8h5v3" /></svg>
+);
+export const StoreIcon = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9 20v-6h6v6" /></svg>
+);
+export const RefreshIcon = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4" /></svg>
+);
+export const ExternalIcon = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M14 4h6v6M20 4 11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" /></svg>
+);

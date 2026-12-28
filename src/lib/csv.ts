@@ -7,21 +7,36 @@ function esc(value: string | number): string {
 }
 
 export function leadsToCsv(leads: ScoredBusiness[], stages: Record<string, Stage>): string {
-  const header = ['Name', 'City', 'Area', 'Category', 'Rating', 'Reviews', 'Website status', 'Instagram followers', 'Opportunity score', 'Verdict', 'Pipeline stage', 'Top reason'];
+  const header = [
+    'Name', 'Source', 'City', 'Area', 'Category', 'Address', 'Phone', 'Email',
+    'Email source', 'Website', 'Website status', 'Opening hours', 'Distance km',
+    'Latitude', 'Longitude', 'Rating (sample only)', 'Reviews (sample only)',
+    'Opportunity score', 'Verdict', 'Pipeline stage', 'Top reason', 'OSM link',
+  ];
   const rows = leads.map((b) =>
     [
       b.name,
+      b.source === 'osm' ? 'OpenStreetMap (real)' : 'Offline sample',
       b.city,
       b.area,
       b.category,
-      b.rating,
-      b.reviews,
+      b.address ?? '',
+      b.phone ?? '',
+      b.email ?? '',
+      b.email ? 'Listed on OpenStreetMap' : '',
+      b.website ?? '',
       WEBSITE_LABEL[b.websiteStatus],
-      b.instagramFollowers ?? '',
+      b.openingHours ?? b.hours,
+      b.distanceKm ?? '',
+      b.lat ?? '',
+      b.lon ?? '',
+      b.rating ?? '',
+      b.reviews ?? '',
       b.score,
       b.verdict,
       stages[b.id] ?? 'new',
       b.reasons[0]?.label ?? '',
+      b.osmUrl ?? '',
     ]
       .map(esc)
       .join(','),

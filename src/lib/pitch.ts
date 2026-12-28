@@ -14,17 +14,36 @@ export function formatInr(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
 }
 
+function greetingName(b: Business): string {
+  return b.ownerFirstName.trim() || 'there';
+}
+
+/** Only facts we actually have. Real leads never get invented ratings. */
+function proofSentence(b: Business): string {
+  if (b.rating != null && b.reviews != null) {
+    return `${b.name} has ${b.rating}★ from ${b.reviews.toLocaleString('en-IN')} reviews — clearly customers love you`;
+  }
+  const bits: string[] = [];
+  if (b.cuisine) bits.push(`known for ${b.cuisine}`);
+  if (b.address) bits.push(`at ${b.address}`);
+  else if (b.area) bits.push(`in ${b.area}`);
+  return bits.length
+    ? `I found ${b.name}, ${bits.join(', ')}`
+    : `I found ${b.name} in ${b.city}`;
+}
+
 /**
- * Built-in pitch generator (works fully offline).
- * Strategy: compliment with real numbers -> name the specific gap ->
- * demo-first offer (show, don't sell) -> price only at the end.
+ * Built-in pitch generator (works fully offline, no key).
+ * Compliment with real facts -> name the specific gap -> demo-first
+ * offer -> price only at the end.
  */
 export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone = 'friendly'): Pitch {
   const svc = SERVICES[campaign.service];
   const sender = campaign.senderName.trim() || 'Hariom';
   const price = formatInr(campaign.priceInr);
   const gap = gapSentence(b);
-  const proof = `${b.rating}★ from ${b.reviews.toLocaleString('en-IN')} reviews`;
+  const proof = proofSentence(b);
+  const who = greetingName(b);
 
   const emailSubject = `A free demo ${svc.short === 'a website' ? 'homepage' : 'concept'} for ${b.name}?`;
 
@@ -33,9 +52,9 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
 
   if (tone === 'short') {
     emailBody = [
-      `Hi ${b.ownerFirstName},`,
+      `Hi ${who},`,
       ``,
-      `I'm ${sender}, a frontend developer. ${b.name} has ${proof} — clearly customers love you. But ${gap}.`,
+      `I'm ${sender}, a frontend developer. ${proof}. But ${gap}.`,
       ``,
       `I've already made a free demo for ${b.name} so you can see exactly how it would look. Want me to send it? No obligation.`,
       ``,
@@ -43,12 +62,12 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
       ``,
       `— ${sender}`,
     ].join('\n');
-    whatsapp = `Hi ${b.ownerFirstName}, I'm ${sender}. ${b.name} has ${proof}, but ${gap}. I've made a free demo for you — shall I send it here? If you like it, it's ${price}. No obligation.`;
+    whatsapp = `Hi ${who}, I'm ${sender}. ${proof}, but ${gap}. I've made a free demo for you — shall I send it here? If you like it, it's ${price}. No obligation.`;
   } else if (tone === 'professional') {
     emailBody = [
-      `Dear ${b.ownerFirstName},`,
+      `Dear ${who === 'there' ? `${b.name} team` : who},`,
       ``,
-      `I am ${sender}, a frontend developer working with local businesses in ${b.city}. I came across ${b.name} in ${b.area} — ${proof} is an impressive record.`,
+      `I am ${sender}, a frontend developer working with local businesses in ${b.city}. ${proof}.`,
       ``,
       `One gap stood out: ${gap}. That means ready-to-buy customers are likely choosing competitors who are easier to find and contact.`,
       ``,
@@ -59,12 +78,12 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
       `Best regards,`,
       sender,
     ].join('\n');
-    whatsapp = `Hello ${b.ownerFirstName}, I'm ${sender}, a frontend developer. ${b.name} (${proof}) stood out to me, but ${gap}. I've prepared a free demo tailored to ${b.name} — may I share it here for your review? If you like it, the full ${svc.label.toLowerCase()} is ${price} (50% advance). No obligation either way.`;
+    whatsapp = `Hello ${who}, I'm ${sender}, a frontend developer. ${proof}, but ${gap}. I've prepared a free demo tailored to ${b.name} — may I share it here for your review? If you like it, the full ${svc.label.toLowerCase()} is ${price} (50% advance). No obligation either way.`;
   } else {
     emailBody = [
-      `Hi ${b.ownerFirstName},`,
+      `Hi ${who},`,
       ``,
-      `I'm ${sender} — I build websites and AI ads for local businesses like yours. I found ${b.name} in ${b.area} and honestly, ${proof} tells me you're doing something right.`,
+      `I'm ${sender} — I build websites and AI ads for local businesses like yours. ${proof}.`,
       ``,
       `The one thing holding you back: ${gap}. People ready to visit or book often pick the place that's easiest to find.`,
       ``,
@@ -75,53 +94,8 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
       `Thanks for your time,`,
       sender,
     ].join('\n');
-    whatsapp = `Hi ${b.ownerFirstName}, I'm ${sender}, I make websites & AI ads for local businesses. ${b.name} has ${proof} — amazing! But ${gap}. So I built a free demo for ${b.name} to show you how it could look. Shall I send it here? If you like it, it's only ${price}. If not, no problem at all.`;
+    whatsapp = `Hi ${who}, I'm ${sender}, I make websites & AI ads for local businesses. ${proof}! But ${gap}. So I built a free demo for ${b.name} to show you how it could look. Shall I send it here? If you like it, it's only ${price}. If not, no problem at all.`;
   }
 
   return { emailSubject, emailBody, whatsapp };
-}
-
-/**
- * Optional AI enhancement via any OpenAI-compatible endpoint.
- * The key is supplied by the user and stored only in their browser.
- * Returns null on any failure so callers fall back to generatePitch().
- */
-export async function enhancePitchWithAI(
-  b: Business,
-  _campaign: Campaign,
-  base: Pitch,
-  settings: { endpoint: string; apiKey: string; model: string },
-): Promise<Pitch | null> {
-  if (!settings.endpoint || !settings.apiKey) return null;
-  try {
-    const res = await fetch(settings.endpoint.replace(/\/$/, '') + '/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey}` },
-      body: JSON.stringify({
-        model: settings.model || 'gpt-4o-mini',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'You rewrite outreach pitches for a freelancer. Keep every fact identical, keep the price at the end, keep it warm and concise. Reply with JSON only: {"emailSubject": string, "emailBody": string, "whatsapp": string}.',
-          },
-          {
-            role: 'user',
-            content: `Business: ${b.name}, ${b.category} in ${b.area}, ${b.city}. Rating ${b.rating}, ${b.reviews} reviews.\n\nCurrent pitch:\nSubject: ${base.emailSubject}\n${base.emailBody}\n\nWhatsApp:\n${base.whatsapp}`,
-          },
-        ],
-        temperature: 0.7,
-      }),
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-    const text = data.choices?.[0]?.message?.content ?? '';
-    const parsed = JSON.parse(text.replace(/```json|```/g, '').trim()) as Partial<Pitch>;
-    if (parsed.emailSubject && parsed.emailBody && parsed.whatsapp) {
-      return { emailSubject: parsed.emailSubject, emailBody: parsed.emailBody, whatsapp: parsed.whatsapp };
-    }
-    return null;
-  } catch {
-    return null;
-  }
 }
