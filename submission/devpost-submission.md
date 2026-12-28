@@ -14,7 +14,7 @@ react, typescript, vite, javascript, css, canvas, ai-agent, autonomous-agent, sa
 
 ## Try it
 - Live demo: https://clienthunter-agent.vercel.app
-- Code: _<parent agent: insert GitHub repo URL — github.com/Hariom974>_
+- Code: https://github.com/Hariom974/clienthunter-agent
 - Run locally: `npm install && npm run dev` → http://localhost:5173 (works fully offline, no API keys)
 - Video: https://youtu.be/r4zY8viEJOE (2:55 voiceover technical walkthrough, unlisted)
 - Pitch deck: `submission/ClientHunter-Agent-Pitch-Deck.pdf` · Thumbnail: `submission/thumbnail.png` (1500x1000)
