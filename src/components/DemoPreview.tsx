@@ -1,8 +1,9 @@
 import type { Business } from '../lib/types';
 import { ClockIcon, LockIcon, MessageIcon, PhoneIcon, PinIcon, StarIcon } from './icons';
+import { bookingMessage, mapsHref, telHref, whatsappHref } from '../lib/contact';
 
 /**
- * Generated demo homepage for the selected business — the artefact the
+ * Generated homepage preview for the selected business — the artefact the
  * freelancer sends before talking money. Real leads render only real
  * OSM facts (name, address, phone, hours); no invented ratings.
  */
@@ -13,6 +14,9 @@ export default function DemoPreview({ business }: { business: Business }) {
   const accentDeep = `hsl(${b.hue} 52% 24%)`;
   const tint = `hsl(${b.hue} 62% 95%)`;
   const slug = b.name.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'yourbusiness';
+  const tel = telHref(b.phone);
+  const wa = whatsappHref(b.phone, bookingMessage(b));
+  const bookHref = wa ?? tel ?? mapsHref(b);
   const initials = b.name.split(/\s+/).filter((w) => /[A-Za-z]/.test(w[0] ?? '')).slice(0, 2).map((w) => w[0]).join('') || 'CH';
 
   return (
@@ -20,7 +24,7 @@ export default function DemoPreview({ business }: { business: Business }) {
       <div className="demo-chrome">
         <span className="chrome-dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="demo-url"><LockIcon size={11} /> {slug}.in</span>
-        <span className="demo-badge">Generated demo</span>
+        <span className="demo-badge">Homepage preview</span>
       </div>
       <div className="demo-site">
         <header className="demo-nav">
@@ -28,11 +32,11 @@ export default function DemoPreview({ business }: { business: Business }) {
             <span className="demo-monogram" style={{ background: accent }}>{initials}</span>
             <strong>{b.name}</strong>
           </span>
-          <nav aria-hidden="true"><span>Home</span><span>Services</span><span>Visit</span></nav>
-          <button type="button" className="demo-nav-cta" style={{ background: accentDeep }}>Book a visit</button>
+          <nav><a href="#preview-home">Home</a><a href="#preview-services">Services</a><a href="#preview-visit">Visit</a></nav>
+          <a className="demo-nav-cta" style={{ background: accentDeep }} href={bookHref} target={bookHref.startsWith('http') ? '_blank' : undefined} rel="noreferrer">Book a visit</a>
         </header>
 
-        <section className="demo-hero">
+        <section className="demo-hero" id="preview-home">
           <div className="demo-hero-copy">
             <p className="demo-kicker" style={{ color: accent }}>{b.category} — {b.area === b.city ? b.city : `${b.area}, ${b.city}`}</p>
             <h3>{b.tagline}</h3>
@@ -51,12 +55,25 @@ export default function DemoPreview({ business }: { business: Business }) {
               </p>
             )}
             <div className="demo-ctas">
-              <button type="button" className="demo-cta-solid" style={{ background: accent }}>
-                <PhoneIcon size={14} /> {b.phone ? `Call ${b.phone}` : 'Call to book'}
-              </button>
-              <button type="button" className="demo-cta-line">
-                <MessageIcon size={14} /> WhatsApp
-              </button>
+              {tel ? (
+                <a className="demo-cta-solid" style={{ background: accent }} href={tel}>
+                  <PhoneIcon size={14} /> Call {b.phone}
+                </a>
+              ) : (
+                <span className="demo-cta-solid is-disabled" style={{ background: accent }} title="No phone number listed for this business yet" aria-disabled="true">
+                  <PhoneIcon size={14} /> Call to book
+                </span>
+              )}
+              {wa ? (
+                <a className="demo-cta-line" href={wa} target="_blank" rel="noreferrer">
+                  <MessageIcon size={14} /> WhatsApp
+                </a>
+              ) : (
+                <span className="demo-cta-line is-disabled" title="No phone number listed for this business yet" aria-disabled="true">
+                  <MessageIcon size={14} /> WhatsApp
+                </span>
+              )}
+              {!tel && <span className="demo-cta-note">Phone not listed yet — add it and these buttons go live.</span>}
             </div>
             <p className="demo-hours"><ClockIcon size={13} /> {b.openingHours || b.hours}</p>
           </div>
@@ -75,10 +92,10 @@ export default function DemoPreview({ business }: { business: Business }) {
           </div>
         </section>
 
-        <section className="demo-services">
+        <section className="demo-services" id="preview-services">
           <div className="demo-services-head">
             <h4>Services</h4>
-            <span style={{ color: accent }}>View all</span>
+            <a href="#preview-services" style={{ color: accent }}>View all</a>
           </div>
           <ul>
             {b.services.map((s, i) => (
@@ -108,13 +125,12 @@ export default function DemoPreview({ business }: { business: Business }) {
           </figure>
         )}
 
-        <footer className="demo-footer">
+        <footer className="demo-footer" id="preview-visit">
           <span><PinIcon size={13} /> {b.address || `${b.area}, ${b.city}`}</span>
           <span><ClockIcon size={13} /> {b.openingHours || b.hours}</span>
-          {b.osmUrl ? (
+          <a className="demo-directions" style={{ color: accent }} href={mapsHref(b)} target="_blank" rel="noreferrer">Get directions</a>
+          {b.osmUrl && (
             <a className="demo-directions" style={{ color: accent }} href={b.osmUrl} target="_blank" rel="noreferrer">View on OpenStreetMap</a>
-          ) : (
-            <span className="demo-directions" style={{ color: accent }}>Get directions</span>
           )}
         </footer>
       </div>

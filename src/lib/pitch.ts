@@ -34,7 +34,7 @@ function proofSentence(b: Business): string {
 
 /**
  * Built-in pitch generator (works fully offline, no key).
- * Compliment with real facts -> name the specific gap -> demo-first
+ * Compliment with real facts -> name the specific gap -> preview-first
  * offer -> price only at the end.
  */
 export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone = 'friendly'): Pitch {
@@ -45,7 +45,7 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
   const proof = proofSentence(b);
   const who = greetingName(b);
 
-  const emailSubject = `A free demo ${svc.short === 'a website' ? 'homepage' : 'concept'} for ${b.name}?`;
+  const emailSubject = svc.short === 'a website' ? `A free homepage preview for ${b.name}?` : `A free concept preview for ${b.name}?`;
 
   let emailBody: string;
   let whatsapp: string;
@@ -56,13 +56,13 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
       ``,
       `I'm ${sender}, a frontend developer. ${proof}. But ${gap}.`,
       ``,
-      `I've already made a free demo for ${b.name} so you can see exactly how it would look. Want me to send it? No obligation.`,
+      `I've already made a free homepage preview for ${b.name} so you can see exactly how it would look. Want me to send it? No obligation.`,
       ``,
       `If you like it, the full ${svc.label.toLowerCase()} is ${price} (50% advance, rest on delivery).`,
       ``,
       `— ${sender}`,
     ].join('\n');
-    whatsapp = `Hi ${who}, I'm ${sender}. ${proof}, but ${gap}. I've made a free demo for you — shall I send it here? If you like it, it's ${price}. No obligation.`;
+    whatsapp = `Hi ${who}, I'm ${sender}. ${proof}, but ${gap}. I've made a free homepage preview for you — shall I send it here? If you like it, it's ${price}. No obligation.`;
   } else if (tone === 'professional') {
     emailBody = [
       `Dear ${who === 'there' ? `${b.name} team` : who},`,
@@ -71,14 +71,14 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
       ``,
       `One gap stood out: ${gap}. That means ready-to-buy customers are likely choosing competitors who are easier to find and contact.`,
       ``,
-      `Rather than asking you to imagine a solution, I have prepared a complimentary demo tailored to ${b.name} — ${svc.deliverable}. I would be glad to share it for your review, with no obligation.`,
+      `Rather than asking you to imagine a solution, I have prepared a complimentary homepage preview tailored to ${b.name} — ${svc.deliverable}. I would be glad to share it for your review, with no obligation.`,
       ``,
       `Should you wish to proceed, the complete ${svc.label.toLowerCase()} is ${price}, with 50% payable in advance and the balance on delivery.`,
       ``,
       `Best regards,`,
       sender,
     ].join('\n');
-    whatsapp = `Hello ${who}, I'm ${sender}, a frontend developer. ${proof}, but ${gap}. I've prepared a free demo tailored to ${b.name} — may I share it here for your review? If you like it, the full ${svc.label.toLowerCase()} is ${price} (50% advance). No obligation either way.`;
+    whatsapp = `Hello ${who}, I'm ${sender}, a frontend developer. ${proof}, but ${gap}. I've prepared a free homepage preview tailored to ${b.name} — may I share it here for your review? If you like it, the full ${svc.label.toLowerCase()} is ${price} (50% advance). No obligation either way.`;
   } else {
     emailBody = [
       `Hi ${who},`,
@@ -87,14 +87,14 @@ export function generatePitch(b: Business, campaign: Campaign, tone: PitchTone =
       ``,
       `The one thing holding you back: ${gap}. People ready to visit or book often pick the place that's easiest to find.`,
       ``,
-      `So instead of a sales pitch, I've already built a free demo for ${b.name} — ${svc.deliverable}. Want me to send it over? If you don't like it, no hard feelings and no cost.`,
+      `So instead of a sales pitch, I've already built a free homepage preview for ${b.name} — ${svc.deliverable}. Want me to send it over? If you don't like it, no hard feelings and no cost.`,
       ``,
       `And if you do like it, the full ${svc.label.toLowerCase()} is just ${price} (50% advance, rest only when it's live).`,
       ``,
       `Thanks for your time,`,
       sender,
     ].join('\n');
-    whatsapp = `Hi ${who}, I'm ${sender}, I make websites & AI ads for local businesses. ${proof}! But ${gap}. So I built a free demo for ${b.name} to show you how it could look. Shall I send it here? If you like it, it's only ${price}. If not, no problem at all.`;
+    whatsapp = `Hi ${who}, I'm ${sender}, I make websites & AI ads for local businesses. ${proof}! But ${gap}. So I built a free homepage preview for ${b.name} to show you how it could look. Shall I send it here? If you like it, it's only ${price}. If not, no problem at all.`;
   }
 
   return { emailSubject, emailBody, whatsapp };

@@ -134,7 +134,7 @@ describe('real pitch', () => {
     const p = generatePitch(parsed[0], campaign, 'friendly');
     expect(p.emailBody).toContain('Pappu Chaiwala');
     expect(p.emailBody).not.toContain('★');
-    expect(p.emailBody.toLowerCase()).toContain('free demo');
-    expect(p.emailBody.indexOf('₹3,999')).toBeGreaterThan(p.emailBody.toLowerCase().indexOf('free demo'));
+    expect(p.emailBody.toLowerCase()).toContain('free homepage preview');
+    expect(p.emailBody.indexOf('₹3,999')).toBeGreaterThan(p.emailBody.toLowerCase().indexOf('free homepage preview'));
   });
 });

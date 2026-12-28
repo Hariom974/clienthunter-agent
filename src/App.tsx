@@ -12,6 +12,7 @@ import { AI_PROVIDERS, DEFAULT_AI_SETTINGS, polishPitchWithAI, type AiSettings }
 import { estimateRoi, generateFollowUps } from './lib/campaign';
 import { downloadCsv, leadsToCsv } from './lib/csv';
 import DemoPreview from './components/DemoPreview';
+import { downloadHomepage, mailtoHref, mapsHref, telHref, whatsappHref } from './lib/contact';
 import Pipeline from './components/Pipeline';
 import {
   ArrowRightIcon, BedIcon, ChartIcon, CheckIcon, CoffeeIcon, CopyIcon, DownloadIcon,
@@ -498,7 +499,7 @@ export default function App() {
               <li><span>No website listed</span><strong>{stats.noSite}</strong></li>
               <li><span>Phone or email listed</span><strong>{stats.contactable}</strong></li>
               <li><span>Hot leads ({HOT_THRESHOLD}+)</span><strong>{stats.hot}</strong></li>
-              <li><span>Demos generated</span><strong>{stats.demos}</strong></li>
+              <li><span>Homepages generated</span><strong>{stats.demos}</strong></li>
             </ul>
             <p className="coverage-note">No ratings are invented for real leads — OpenStreetMap has none, so scoring uses web gap, contactability, completeness, distance and franchise signals.</p>
           </section>
@@ -508,7 +509,7 @@ export default function App() {
           <div className="page-head">
             <div>
               <h1>Real local businesses. Ranked by opportunity.</h1>
-              <p>Live OpenStreetMap discovery, transparent scoring, a demo homepage and a demo-first pitch for every lead — free, no paid APIs.</p>
+              <p>Live OpenStreetMap discovery, transparent scoring, a generated homepage and a preview-first pitch for every lead — free, no paid APIs.</p>
             </div>
             <button type="button" className="btn btn-quiet" disabled={leads.length === 0}
               onClick={() => downloadCsv('clienthunter-leads.csv', leadsToCsv(leads, stages))}>
@@ -642,6 +643,13 @@ export default function App() {
                       <div className="lead-side">
                         <ScoreRing score={b.score} />
                         <span className="stage-tag">{STAGES.find((s) => s.id === (stages[b.id] ?? 'new'))?.label}</span>
+                        <span className="lead-actions" onClick={(e) => e.stopPropagation()}>
+                          {telHref(b.phone) && <a href={telHref(b.phone)!} title={`Call ${b.name}`} aria-label={`Call ${b.name}`}><PhoneIcon size={13} /></a>}
+                          {whatsappHref(b.phone, `Hello ${b.name}, I have a quick question about your business.`) && (
+                            <a href={whatsappHref(b.phone, `Hello ${b.name}, I have a quick question about your business.`)!} target="_blank" rel="noreferrer" title={`WhatsApp ${b.name}`} aria-label={`WhatsApp ${b.name}`}><MessageIcon size={13} /></a>
+                          )}
+                          <a href={mapsHref(b)} target="_blank" rel="noreferrer" title={`Open ${b.name} in Google Maps`} aria-label={`Open ${b.name} in Google Maps`}><PinIcon size={13} /></a>
+                        </span>
                       </div>
                     </article>
                   );
@@ -729,6 +737,18 @@ export default function App() {
                     {selected.osmUrl && (
                       <p><a href={selected.osmUrl} target="_blank" rel="noreferrer">View source record on OpenStreetMap <ExternalIcon size={12} /></a></p>
                     )}
+                    <div className="quick-actions" aria-label="Quick actions">
+                      {telHref(selected.phone) && (
+                        <a className="btn btn-small" href={telHref(selected.phone)!}><PhoneIcon size={13} /> Call now</a>
+                      )}
+                      {whatsappHref(selected.phone, pitch.whatsapp) && (
+                        <a className="btn btn-small" href={whatsappHref(selected.phone, pitch.whatsapp)!} target="_blank" rel="noreferrer"><MessageIcon size={13} /> WhatsApp pitch</a>
+                      )}
+                      <a className="btn btn-small" href={mapsHref(selected)} target="_blank" rel="noreferrer"><PinIcon size={13} /> Google Maps</a>
+                      {selected.email && (
+                        <a className="btn btn-small" href={mailtoHref(selected.email, pitch.emailSubject, pitch.emailBody)}><MailIcon size={13} /> Send email</a>
+                      )}
+                    </div>
                   </div>
 
                   <div className="score-breakdown">
@@ -748,8 +768,11 @@ export default function App() {
 
                   <div className="detail-section">
                     <div className="detail-section-head">
-                      <h3><LayoutIcon size={14} /> Generated demo homepage</h3>
+                      <h3><LayoutIcon size={14} /> Generated homepage preview</h3>
                       <span>Send this before talking price</span>
+                      <button type="button" className="btn btn-small" onClick={() => downloadHomepage(selected)}>
+                        <DownloadIcon size={13} /> Download homepage HTML
+                      </button>
                     </div>
                     <DemoPreview business={selected} />
                   </div>
@@ -782,6 +805,9 @@ export default function App() {
                       <div className="pitch-box">
                         <div className="pitch-box-head">
                           <span className="pitch-subject">{pitch.emailSubject}</span>
+                          {selected.email && (
+                            <a className="btn btn-small" href={mailtoHref(selected.email, pitch.emailSubject, pitch.emailBody)}><MailIcon size={13} /> Send email</a>
+                          )}
                           <button type="button" className="btn btn-small" onClick={() => copyText('email-pitch', `Subject: ${pitch.emailSubject}\n\n${pitch.emailBody}`)}>
                             {copied === 'email-pitch' ? <><CheckIcon size={13} /> Copied</> : <><CopyIcon size={13} /> Copy</>}
                           </button>
@@ -793,6 +819,11 @@ export default function App() {
                       <div className="pitch-box">
                         <div className="pitch-box-head">
                           <span className="pitch-subject">WhatsApp opener</span>
+                          {whatsappHref(selected.phone, pitch.whatsapp) ? (
+                            <a className="btn btn-small" href={whatsappHref(selected.phone, pitch.whatsapp)!} target="_blank" rel="noreferrer"><MessageIcon size={13} /> Open in WhatsApp</a>
+                          ) : (
+                            <span className="source-tag unverified" title="No phone number listed for this business">No phone listed</span>
+                          )}
                           <button type="button" className="btn btn-small" onClick={() => copyText('wa', pitch.whatsapp)}>
                             {copied === 'wa' ? <><CheckIcon size={13} /> Copied</> : <><CopyIcon size={13} /> Copy</>}
                           </button>
@@ -820,7 +851,7 @@ export default function App() {
                     {aiError && <p className="warn" role="alert">{aiError}</p>}
                     {packReady === selected.id && (
                       <p className="pack-ready" role="status">
-                        <CheckIcon size={14} /> Campaign pack ready for {selected.name}: demo homepage, email, WhatsApp opener and day 0/3/7 follow-ups.
+                        <CheckIcon size={14} /> Campaign pack ready for {selected.name}: homepage preview, email, WhatsApp opener and day 0/3/7 follow-ups.
                         {approvalMode === 'manual' ? ' Waiting for your approval before anything sends.' : ' Follow-ups will run automatically.'}
                       </p>
                     )}
@@ -844,7 +875,7 @@ export default function App() {
                 <div className="detail-empty">
                   <TargetIcon size={28} />
                   <strong>{running ? 'Searching OpenStreetMap live' : 'Select a lead'}</strong>
-                  <span>{running ? 'Real businesses, demo homepages and campaign packs appear here as results land.' : 'Search a city, then open any lead to see its demo homepage and campaign pack.'}</span>
+                  <span>{running ? 'Real businesses, homepage previews and campaign packs appear here as results land.' : 'Search a city, then open any lead to see its homepage preview and campaign pack.'}</span>
                 </div>
               )}
             </section>

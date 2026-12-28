@@ -79,7 +79,7 @@ export const STAGES: { id: Stage; label: string }[] = [
   { id: 'new', label: 'New' },
   { id: 'pitched', label: 'Pitched' },
   { id: 'replied', label: 'Replied' },
-  { id: 'demo-sent', label: 'Demo Sent' },
+  { id: 'demo-sent', label: 'Preview Sent' },
   { id: 'won', label: 'Won' },
 ];
 

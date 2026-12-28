@@ -1,12 +1,12 @@
 # ClientHunter — Real local leads, no paid APIs
 
-**Find real local businesses that need a website, rank them by opportunity, and pitch with a demo — before talking money.**
+**Find real local businesses that need a website, rank them by opportunity, and pitch with a homepage preview — before talking money.**
 
-ClientHunter discovers real businesses live from **OpenStreetMap** (Nominatim geocoding + Overpass API — free, no API key), scores each lead on transparent real signals, generates a demo homepage from the business's own data, writes a demo-first pitch and campaign pack, and runs your sales pipeline. Built solo by Hariom Kushwaha, a frontend developer hunting his own first clients — this is the tool he wanted to exist.
+ClientHunter discovers real businesses live from **OpenStreetMap** (Nominatim geocoding + Overpass API — free, no API key), scores each lead on transparent real signals, generates a homepage preview from the business's own data, writes a preview-first pitch and campaign pack, and runs your sales pipeline. Built solo by Hariom Kushwaha, a frontend developer hunting his own first clients — this is the tool he wanted to exist.
 
 ![ClientHunter workspace with real Patna cafe leads](submission/screenshots/01-home.png)
 
-- **Live demo:** https://clienthunter-agent.vercel.app *(v1; the v2 real-search build is in this repo, redeploy pending)*
+- **Live app:** https://clienthunter-agent.vercel.app *(v1; the v2 real-search build is in this repo, redeploy pending)*
 - **Repo:** https://github.com/Hariom974/clienthunter-agent
 
 ## Real search (default)
@@ -39,12 +39,14 @@ Every point is explained in the lead detail. Hot ≥ 70, Warm ≥ 52.
 - No email listed? Pattern guesses (`info@…`, `hello@…`) are shown dashed and labelled **unverified — check before sending**.
 - **Check website** button: browser reachability test (no-cors timing + favicon) reporting *verified reachable* vs *status unknown* (CORS can hide a live site, so it never claims "dead"), plus best-effort contact-email extraction where the site allows CORS.
 
-## Map, demo, pitch, pipeline
+## Map, preview, pitch, pipeline
+
+- **Working contact actions everywhere**: tap-to-call (`tel:`), WhatsApp pitch/booking (`wa.me` with prefilled polite message), Google Maps, send-email (`mailto:` with pitch filled), copy phone/email, and one-click download of the generated homepage as a standalone HTML file. No phone listed = buttons honestly disabled with a tooltip, never dead clicks.
 
 - **Leaflet + OpenStreetMap map** (code-split, lazy-loaded), pins coloured by score, click a pin to open the lead. Full OSM attribution.
-- **Generated demo homepage** per lead from its real name, category, address, phone and hours — the artefact you send before price.
-- **Campaign pack**: email + WhatsApp pitch in three tones, day 0/3/7 follow-ups, copy buttons everywhere. Strategy: real-fact compliment → specific gap → free demo first → price last.
-- **Pipeline CRM**: drag-and-drop New → Pitched → Replied → Demo Sent → Won, stage values, ROI estimator, CSV export with real contact fields — persisted in localStorage.
+- **Generated homepage preview** per lead from its real name, category, address, phone and hours — the artefact you send before price.
+- **Campaign pack**: email + WhatsApp pitch in three tones, day 0/3/7 follow-ups, copy buttons everywhere. Strategy: real-fact compliment → specific gap → free preview first → price last.
+- **Pipeline CRM**: drag-and-drop New → Pitched → Replied → Preview Sent → Won, stage values, ROI estimator, CSV export with real contact fields — persisted in localStorage.
 - **Offline sample toggle**: 24 fictional businesses, clearly labelled, for evaluating without network. Sample ratings exist only there.
 
 ## Bring-your-own-key AI polish (optional)

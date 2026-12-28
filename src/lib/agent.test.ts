@@ -36,7 +36,7 @@ function biz(overrides: Partial<Business>): Business {
   };
 }
 
-describe('demo dataset', () => {
+describe('sample dataset', () => {
   it('has at least 24 businesses across 3+ cities and 4 categories', () => {
     expect(DEMO_BUSINESSES.length).toBeGreaterThanOrEqual(24);
     expect(new Set(DEMO_BUSINESSES.map((b) => b.city)).size).toBeGreaterThanOrEqual(3);
@@ -99,10 +99,10 @@ describe('pitch generation', () => {
     expect(p.emailBody).toContain('Test Cafe');
     expect(p.emailBody).toContain('4.6');
     expect(p.emailBody).toContain('900');
-    expect(p.emailBody.toLowerCase()).toContain('free demo');
+    expect(p.emailBody.toLowerCase()).toContain('free homepage preview');
     expect(p.emailBody).toContain('₹3,999');
     // price appears after the demo offer (demo-first strategy)
-    expect(p.emailBody.indexOf('₹3,999')).toBeGreaterThan(p.emailBody.toLowerCase().indexOf('free demo'));
+    expect(p.emailBody.indexOf('₹3,999')).toBeGreaterThan(p.emailBody.toLowerCase().indexOf('free homepage preview'));
     expect(p.whatsapp).toContain('Priya');
     expect(p.emailSubject).toContain('Test Cafe');
   });

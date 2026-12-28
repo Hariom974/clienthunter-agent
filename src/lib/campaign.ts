@@ -6,7 +6,7 @@ export interface FollowUp { day: number; channel: 'WhatsApp' | 'Email'; message:
 
 /**
  * One-click campaign pack: the follow-up sequence that goes with the
- * demo + first pitch. Demo-first, one polite nudge, one clean close.
+ * preview + first pitch. Preview-first, one polite nudge, one clean close.
  * The agent prepares everything; a human approves before anything sends.
  */
 export function generateFollowUps(b: Business, campaign: Campaign): FollowUp[] {
@@ -16,17 +16,17 @@ export function generateFollowUps(b: Business, campaign: Campaign): FollowUp[] {
     {
       day: 0,
       channel: 'WhatsApp',
-      message: `Hi ${b.ownerFirstName || 'there'}, ${sender} here. Sharing the free demo I made for ${b.name} — ${b.rating != null && b.reviews != null ? `it uses your real rating (${b.rating} from ${b.reviews.toLocaleString('en-IN')} reviews) and services` : `it uses your real name, ${b.address ? 'address' : 'area'}${b.phone ? ', phone number' : ''}${b.openingHours ? ' and opening hours' : ''}`}. Have a look when you get a minute; happy to change anything you don't like.`,
+      message: `Hi ${b.ownerFirstName || 'there'}, ${sender} here. Sharing the free homepage preview I made for ${b.name} — ${b.rating != null && b.reviews != null ? `it uses your real rating (${b.rating} from ${b.reviews.toLocaleString('en-IN')} reviews) and services` : `it uses your real name, ${b.address ? 'address' : 'area'}${b.phone ? ', phone number' : ''}${b.openingHours ? ' and opening hours' : ''}`}. Have a look when you get a minute; happy to change anything you don't like.`,
     },
     {
       day: 3,
       channel: 'WhatsApp',
-      message: `Hi ${b.ownerFirstName || 'there'}, just checking you saw the ${b.name} demo. Most owners ask for two things first — tap-to-call and WhatsApp ordering — both are already in it. Want me to put your real photos and prices in?`,
+      message: `Hi ${b.ownerFirstName || 'there'}, just checking you saw the ${b.name} preview. Most owners ask for two things first — tap-to-call and WhatsApp ordering — both are already in it. Want me to put your real photos and prices in?`,
     },
     {
       day: 7,
       channel: 'Email',
-      message: `Hi ${b.ownerFirstName || 'there'},\n\nLast note from me on the ${b.name} demo. If you'd like it live, the full package is ${price} (50% advance, balance on delivery) and I can have it ready this week.\n\nIf the timing isn't right, no problem at all — the demo is yours to keep, and I'm one message away when you're ready.\n\n— ${sender}`,
+      message: `Hi ${b.ownerFirstName || 'there'},\n\nLast note from me on the ${b.name} homepage preview. If you'd like it live, the full package is ${price} (50% advance, balance on delivery) and I can have it ready this week.\n\nIf the timing isn't right, no problem at all — the preview is yours to keep, and I'm one message away when you're ready.\n\n— ${sender}`,
     },
   ];
 }

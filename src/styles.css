@@ -372,3 +372,17 @@ button.brand { background: none; border: 0; padding: 0; text-align: left; }
 .settings-bar select, .settings-bar input { padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--radius-s); background: var(--surface); }
 .field input[type="range"] { accent-color: var(--accent); padding: 6px 0; }
 .leads-head .segmented { flex-wrap: wrap; justify-content: flex-end; }
+
+/* working contact actions */
+.demo-nav nav a { color: inherit; text-decoration: none; }
+.demo-nav nav a:hover { color: var(--ink); }
+.demo-nav-cta, .demo-cta-solid, .demo-cta-line { text-decoration: none; cursor: pointer; }
+.demo-services-head a { text-decoration: none; font-weight: 600; font-size: 12.5px; }
+.is-disabled { opacity: .55; cursor: not-allowed; }
+.is-disabled:hover { transform: none; }
+.demo-cta-note { font-size: 12px; color: var(--muted); align-self: center; }
+.quick-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.quick-actions a, .pitch-box-head a { text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+.lead-actions { display: inline-flex; gap: 6px; }
+.lead-actions a { display: inline-flex; padding: 5px; border: 1px solid var(--line-2); border-radius: 7px; color: var(--ink-2); background: var(--surface); }
+.lead-actions a:hover { color: var(--accent-deep); border-color: var(--accent); }

@@ -1,15 +1,15 @@
 # ClientHunter — Devpost submission text (v2, real data)
 
-**Tagline:** Real local businesses that need a website — found live from OpenStreetMap, ranked by opportunity, pitched with a demo. No paid APIs.
+**Tagline:** Real local businesses that need a website — found live from OpenStreetMap, ranked by opportunity, pitched with a homepage preview. No paid APIs.
 
 **Links**
-- Live demo: https://clienthunter-agent.vercel.app (v1 build; v2 real-search build is in the repo, redeploy pending)
+- Live app: https://clienthunter-agent.vercel.app (v1 build; v2 real-search build is in the repo, redeploy pending)
 - GitHub: https://github.com/Hariom974/clienthunter-agent
 - Video: https://youtu.be/r4zY8viEJOE (walkthrough of the v1 workspace; v2 adds live OpenStreetMap discovery, map and contact verification)
 
 ## Inspiration
 
-I'm a frontend developer hunting my first clients. The businesses that need me most — cafes, salons, gyms, stores with no website — are invisible to Google search and painful to find manually. Paid lead databases and Places APIs are out of reach for a beginner freelancer, so I built the agent I needed: one that finds real businesses for free, proves the gap, and manufactures the demo that wins the client.
+I'm a frontend developer hunting my first clients. The businesses that need me most — cafes, salons, gyms, stores with no website — are invisible to Google search and painful to find manually. Paid lead databases and Places APIs are out of reach for a beginner freelancer, so I built the agent I needed: one that finds real businesses for free, proves the gap, and manufactures the homepage preview that wins the client.
 
 ## What it does
 
@@ -20,8 +20,8 @@ Type a city, pick a business type (Cafe / Restaurant / Hotel / Store / Salon / G
 3. **Audit** — parses address, phone, email, website, opening hours, cuisine, brand and coordinates for every lead.
 4. **Score** — transparent 0–100 opportunity score from real signals only: no website listed (+38), phone/email contactability, listing completeness, distance, and a franchise penalty. Every point is explained. No ratings are invented — OpenStreetMap has none, and neither do we.
 5. **Verify** — OSM-listed contacts are labelled verified source with a link to the record; email pattern guesses are labelled unverified; a Check-website button tests reachability from the browser and reports verified-reachable vs unknown (never falsely "dead" under CORS).
-6. **Prepare** — generates a demo homepage from the business's real name, address, phone and hours, plus an email/WhatsApp pitch in three tones and a day 0/3/7 follow-up sequence. Demo first, price last.
-7. **Run the pipeline** — Leaflet/OpenStreetMap map with score-coloured pins, drag-and-drop CRM (New → Pitched → Replied → Demo Sent → Won), ROI estimator and CSV export, all persisted locally. Nothing sends without human approval.
+6. **Prepare** — generates a homepage preview from the business's real name, address, phone and hours, plus an email/WhatsApp pitch in three tones and a day 0/3/7 follow-up sequence. Preview first, price last.
+7. **Run the pipeline** — Leaflet/OpenStreetMap map with score-coloured pins, drag-and-drop CRM (New → Pitched → Replied → Preview Sent → Won), ROI estimator and CSV export, all persisted locally. Nothing sends without human approval.
 
 Optional AI pitch polish is bring-your-own-key (Groq / OpenRouter / Gemini / any OpenAI-compatible endpoint): the key lives only in the user's browser and no key exists in the codebase. An offline sample of 24 fictional businesses remains as a clearly labelled toggle; real search is the default.
 
@@ -40,17 +40,17 @@ React 19 + TypeScript + Vite, no backend. Nominatim + Overpass for discovery, Le
 ## Accomplishments that we're proud of
 
 - Fully real discovery with zero paid APIs and zero keys in the repo.
-- A top-ranked real lead (Pappu Chaiwala, Patna) with a verified-source email, generated demo and ready-to-send pitch in under a minute.
+- A top-ranked real lead (Pappu Chaiwala, Patna) with a verified-source email, generated homepage preview and ready-to-send pitch in under a minute.
 - Explainability everywhere: score reasons, data-source labels, source-record links, honest limitations.
 
 ## What we learned
 
-Artefacts beat arguments — the generated demo homepage is worth more than any pitch paragraph. Constraints sharpen products: "no paid APIs" forced the OpenStreetMap architecture, caching discipline and honest-data design that make the tool trustworthy. And real data, even sparse, beats polished fake data: judges and users can verify every lead.
+Artefacts beat arguments — the generated homepage preview is worth more than any pitch paragraph. Constraints sharpen products: "no paid APIs" forced the OpenStreetMap architecture, caching discipline and honest-data design that make the tool trustworthy. And real data, even sparse, beats polished fake data: judges and users can verify every lead.
 
 ## What's next for ClientHunter
 
 - Redeploy v2 to the live URL and record a v2 walkthrough video.
-- One-click shareable demo URL per lead.
+- One-click shareable preview URL per lead.
 - Reply detection and follow-up automation with human approval.
 - More categories and countries, plus optional self-hosted Overpass for heavy users.
 - Team pipelines and multi-service campaigns as it grows from solo tool to agency SaaS.
@@ -63,7 +63,7 @@ OpenStreetMap coverage and contact completeness vary by city; "no website listed
 
 1. `01-home.png` — real search workspace: 22 real Patna cafes, KPIs, map, top lead with verified email
 2. `02-real-results-map.png` — Leaflet/OpenStreetMap lead map with score pins + ranked real leads
-3. `03-lead-detail-demo.png` — lead detail, transparent score breakdown, generated demo homepage
+3. `03-lead-detail-demo.png` — lead detail, transparent score breakdown, generated homepage preview
 4. `04-pitch.png` — campaign pack WhatsApp pitch for a real lead
 5. `05-pipeline.png` — drag-and-drop pipeline with real leads and stage values
 
