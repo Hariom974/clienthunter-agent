@@ -6,7 +6,8 @@ ClientHunter discovers real businesses live from **OpenStreetMap** (Nominatim ge
 
 ![ClientHunter workspace with real Patna cafe leads](submission/screenshots/01-home.png)
 
-- **Live app:** https://clienthunter-agent.vercel.app *(v1; the v2 real-search build is in this repo, redeploy pending)*
+- **Live app:** https://clienthunter-agent.vercel.app *(real OpenStreetMap search is the default — try Cafes within 5 km of Patna)*
+- **Demo video:** https://youtu.be/7j6RXaX0f9w
 - **Repo:** https://github.com/Hariom974/clienthunter-agent
 
 ## Real search (default)
